@@ -59,7 +59,12 @@ class OpenApi
 
     public function operation(string $name, string $method): array
     {
-        if (str_starts_with($name, 'cer-codes.')) return $this->cerOperation($name);
+        if (str_starts_with($name, 'drafts.') || str_starts_with($name, 'submissions.')) {
+            return app(IntakeOpenApi::class)->operation($name, $method);
+        }
+        if (str_starts_with($name, 'cer-codes.')) {
+            return $this->cerOperation($name);
+        }
 
         $read = $method === 'GET';
         $item = str_starts_with($name, 'items.');
@@ -77,7 +82,7 @@ class OpenApi
         $op = ['tags' => [$reference ? 'API agenti: Anagrafiche' : ($item ? 'API agenti: Materiali ordini' : ($journey ? 'API agenti: Viaggi' : 'API agenti: Ordini'))],
             'summary' => $summary[$name], 'operationId' => 'agent'.str_replace(' ', '', ucwords(str_replace('.', ' ', $name))),
             'security' => [['agentBearer' => []]], 'x-required-ability' => $ability,
-            'description' => "Bearer token agente obbligatorio. Permesso richiesto sia sull’agente sia sul token: `{$ability}`. Nessun accesso tramite sessione browser. Le scritture applicano direttamente dati operativi: il workflow email di bozze/proposte e approvazione è separato e non è implementato da questi endpoint.",
+            'description' => "Bearer token agente obbligatorio. Permesso richiesto sia sull’agente sia sul token: `{$ability}`. Nessun accesso tramite sessione browser. Le risorse operative sono in sola lettura per gli agenti; usare bozze e submission per proporre nuovi dati.",
             'parameters' => [], 'responses' => []];
         $status = ! $read && $action === 'store' ? '201' : '200';
         $shape = $journey ? self::ref('AgentJourney') : self::ref('AgentOrder');
@@ -146,8 +151,10 @@ class OpenApi
                 'stops' => [['kind' => 'customer', 'sequence' => 1, 'customer_id' => 1, 'orders' => [7]]],
             ];
         }
+
         return $op;
     }
+
     private function cerOperation(string $name): array
     {
         $list = $name === 'cer-codes.index';
@@ -155,7 +162,9 @@ class OpenApi
             'id' => ['type' => 'integer'], 'code' => ['type' => 'string'], 'description' => ['type' => 'string'], 'is_dangerous' => ['type' => 'boolean'], 'is_active' => ['type' => 'boolean'],
         ]];
         $body = ['type' => 'object', 'properties' => ['data' => $list ? self::arrayOf($record) : $record]];
-        if ($list) $body['properties'] += ['current_page' => ['type' => 'integer'], 'last_page' => ['type' => 'integer'], 'per_page' => ['type' => 'integer'], 'total' => ['type' => 'integer'], 'next_page_url' => ['type' => ['string', 'null']]];
+        if ($list) {
+            $body['properties'] += ['current_page' => ['type' => 'integer'], 'last_page' => ['type' => 'integer'], 'per_page' => ['type' => 'integer'], 'total' => ['type' => 'integer'], 'next_page_url' => ['type' => ['string', 'null']]];
+        }
         $op = [
             'tags' => ['API agenti: Codici CER'], 'summary' => $list ? 'Cerca ed elenca codici CER' : 'Leggi codice CER',
             'operationId' => $list ? 'agentCerCodesIndex' : 'agentCerCodesShow',
@@ -166,12 +175,14 @@ class OpenApi
         foreach (['401' => 'Token mancante, scaduto o revocato', '403' => 'Permesso insufficiente o agente disabilitato', '404' => 'Codice CER non trovato', '422' => 'Filtri non validi', '429' => 'Limite richieste superato'] as $status => $description) {
             $op['responses'][$status] = ['description' => $description, 'content' => ['application/json' => ['schema' => self::ref('AgentError')]]];
         }
-        if ($list) $op['parameters'] = [
-            ['name' => 'search', 'in' => 'query', 'description' => 'Codice o descrizione. Il codice può essere cercato anche senza spazi o asterisco.', 'schema' => ['type' => 'string', 'maxLength' => 200]],
-            ['name' => 'page', 'in' => 'query', 'schema' => ['type' => 'integer', 'minimum' => 1]],
-            ['name' => 'per_page', 'in' => 'query', 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 25]],
-        ];
+        if ($list) {
+            $op['parameters'] = [
+                ['name' => 'search', 'in' => 'query', 'description' => 'Codice o descrizione. Il codice può essere cercato anche senza spazi o asterisco.', 'schema' => ['type' => 'string', 'maxLength' => 200]],
+                ['name' => 'page', 'in' => 'query', 'schema' => ['type' => 'integer', 'minimum' => 1]],
+                ['name' => 'per_page', 'in' => 'query', 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 25]],
+            ];
+        }
+
         return $op;
     }
-
 }

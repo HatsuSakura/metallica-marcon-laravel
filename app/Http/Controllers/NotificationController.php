@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Notifications\JourneyExecutionUpdated;
+use App\Notifications\OrderIntakeUpdated;
 use App\Services\JourneyExecution\ExecutionNotificationView;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -15,8 +16,9 @@ class NotificationController extends Controller
     {
         $filters = $request->validate([
             'from' => ['nullable', 'date_format:Y-m-d'], 'to' => array_merge(['nullable', 'date_format:Y-m-d'], $request->filled('from') ? ['after_or_equal:from'] : []),
-            'read' => ['nullable', Rule::in(['all', 'unread', 'read'])], 'type' => ['nullable', Rule::in(['all', JourneyExecutionUpdated::TYPE])],
+            'read' => ['nullable', Rule::in(['all', 'unread', 'read'])], 'type' => ['nullable', Rule::in(['all', JourneyExecutionUpdated::TYPE, OrderIntakeUpdated::TYPE])],
         ]);
+        $filters['read'] = $filters['read'] ?? 'unread';
         $query = $request->user()->notifications();
         if (! empty($filters['from'])) {
             $query->where('created_at', '>=', Carbon::parse($filters['from'], 'Europe/Rome')->startOfDay()->setTimezone(config('app.timezone'))->format('Y-m-d H:i:s'));

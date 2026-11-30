@@ -26,7 +26,12 @@
             </div>
             <p v-if="!notification.journey_url" class="text-sm">Il viaggio non è più disponibile per questo account.</p>
         </template>
-        <AppAction v-if="!notification.read_at && notification.type !== 'journey-execution-update'" :as="Link" :href="route('notification.seen',{notification:notification.id})" method="put" preserve-scroll variant="function"><font-awesome-icon :icon="['fas','check']" aria-hidden="true" />Segna come letta</AppAction>
+        <p v-if="notification.type==='order-intake-update' && notification.data.missing_count" class="text-sm">{{ notification.data.missing_count }} dati da completare nella bozza.</p>
+        <div v-if="notification.type==='order-intake-update'" class="flex flex-wrap items-center gap-2">
+            <AppAction v-if="notification.intake_url" :as="Link" :href="notification.intake_url" variant="function">{{ notification.data.event==='draft_created'?'Apri bozza':'Esamina integrazione' }}</AppAction>
+            <AppAction v-if="!notification.read_at" class="ml-auto" :as="Link" :href="route('notification.seen',{notification:notification.id})" method="put" preserve-scroll variant="function"><font-awesome-icon :icon="['fas','check']" aria-hidden="true" />Segna come letta</AppAction>
+        </div>
+        <AppAction v-if="!notification.read_at && !['journey-execution-update','order-intake-update'].includes(notification.type)" :as="Link" :href="route('notification.seen',{notification:notification.id})" method="put" preserve-scroll variant="function"><font-awesome-icon :icon="['fas','check']" aria-hidden="true" />Segna come letta</AppAction>
     </article>
 </template>
 <script setup>

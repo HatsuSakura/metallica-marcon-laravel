@@ -1,5 +1,9 @@
 # Stato sviluppi — Metallica Marcon / GLE
 
+**Locale — aggiornamento bozze:** form condiviso con ordini, checklist mandatory con navigazione e highlight, default Urgenza/Sfuso No e Data richiesta dalla ricezione prima fonte. 167 test backend, 25 file frontend e build passati; nessun deploy.
+
+**Locale 2026-11-30:** branch `feature/order-intake`, bozze/submission e UI Logistica, API Agent 2.0 con rimozione scritture operative; notifiche default Non lette. [Verifiche e limiti](qa/2026-11-30-order-intake.md). 163 test backend, 22 file frontend e build passati; non rilasciato QA/Jarvis.
+
 **Jarvis 2026-11-20:** sorgente 74b7687 attivo, migrazioni e smoke passati. [Esito e fix pipeline/lock successivi](qa/2026-11-20-jarvis-dev-release.md). Stato QA da confermare dal PO.
 
 **Release unificata 2026-11-20:** [pacchetto DEV per QA e Jarvis](qa/2026-11-20-dev-release.md). Notifiche/fine viaggio, CER, API agenti e recupero sessioni integrati; 154 test backend, 22 file frontend e build passati. Preparazione artefatti separata dal deploy. Le fotografie sottostanti mantengono la propria data.

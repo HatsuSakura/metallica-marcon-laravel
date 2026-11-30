@@ -12,6 +12,7 @@ class AgentWriteRequest
 {
     public function handle(Request $request, Closure $next)
     {
+        abort_if(strlen($request->getContent()) > 262144, 413, 'Payload troppo grande (massimo 256 KiB).');
         $key = $request->header('Idempotency-Key');
         abort_unless(is_string($key) && strlen($key) >= 8 && strlen($key) <= 200, 422, 'Idempotency-Key obbligatoria (8–200 caratteri).');
         $hash = hash('sha256', json_encode([$request->method(), $request->path(), $request->header('If-Match'), $request->all()], JSON_THROW_ON_ERROR));

@@ -380,3 +380,19 @@ replay di azioni. IndexedDB conserva solo campi espliciti, isolati per utenza
 e risorsa, con Recupera/Scarta e confronto baseline/server per campo.
 Mostrare errori di storage e conflitti, preservare zero e assenza distinti.
 Dettagli e copertura: [GLE-145](docs/qa/2026-11-20-session-recovery.md).
+
+## Form ordini e bozze AI — 30 novembre 2026
+
+Creazione, modifica ordine e bozza condividono `OrderFormSections`, `ItemRow` e `HolderRow`: stessa struttura di sezioni, campi, date e dati sede. Le azioni finali restano nel rispettivo workflow. Le integrazioni mantengono l'editor di confronto dedicato.
+
+Nelle bozze, tutti e soli i campi obbligatori ancora da completare hanno bordo `error`, aggiornato durante la compilazione. I requisiti condizionali arrivano da Laravel e sono valutati sul form corrente: sfuso, contenitori non standard, CER pericolosi/HP e ADR. Una modalità ADR richiede una scelta nel gruppo, non tutti i flag. I campi facoltativi vuoti restano neutri. Zero e false sono valori presenti, non campi vuoti.
+
+Default approvati: **Urgenza = No** e **Sfuso = No**, conservando eventuali Sì già ricevuti. Sfuso resta No anche senza quantità o tipo contenitore. Data richiesta si inizializza dalla ricezione del primo messaggio, trasmessa dall’agente come source_received_at con timezone, e non cambia automaticamente alle integrazioni. Se il timestamp della fonte manca resta da completare, senza usare l’ora di creazione/lettura della bozza. Quantità, peso, magazzino, altre date e altri booleani non ricevono nuovi default nella bozza. ADR sconosciuto resta Da verificare. La modalità parziale dei componenti non applica le normalizzazioni automatiche dei form operativi all'apertura.
+
+Salva bozza accetta incompletezza; Crea ordine applica sempre le validazioni complete backend. Le informazioni della sede vengono dal contesto selezionato, mai da supposizioni dell'agente.
+
+### Checklist dei mandatory
+
+La bozza presenta sotto Fonti e contesto una checklist derivata dagli stessi requisiti dei bordi rossi. Le spunte success verdi indicano completezza, non il valore di un booleano: Urgenza/Sfuso mostrano anche Sì/No per evitare ambiguità. Le condizioni attive determinano quali voci compaiono; gli opzionali non sono inclusi. Counter e stato si aggiornano dal form, senza richieste aggiuntive, salvataggi o spunte manuali.
+
+Ogni voce porta al controllo: apre la sola sezione interessata, assegna il focus e scorre al campo. L'alone error compare e sfuma una volta arrivati; con riduzione animazioni resta un contorno statico temporaneo. La navigazione usa metadati stabili e nomi dei campi, condivisi con il riepilogo errori RegistryForm. Su mobile la checklist è richiudibile, con contatore sempre visibile. Su desktop resta sotto le fonti nella colonna di supporto.

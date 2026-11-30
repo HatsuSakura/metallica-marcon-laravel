@@ -489,3 +489,13 @@ Route::prefix('dev')->name('dev.')->middleware(['auth', 'verified', 'can:manageA
 // Browser-session recovery is separate from machine-to-machine authentication.
 Route::get('/session/status', [\App\Http\Controllers\SessionController::class, 'status'])->middleware('throttle:60,1')->name('session.status');
 Route::get('/session/login', [\App\Http\Controllers\SessionController::class, 'login'])->middleware('throttle:20,1')->name('session.login');
+
+Route::prefix('order-intake')->name('order-intake.')->middleware(['auth', 'verified', 'can:manageOrderIntake'])->group(function () {
+    $controller = \App\Http\Controllers\OrderIntake\ReviewController::class;
+    Route::get('/', [$controller, 'index'])->name('index');
+    Route::get('site-context/{site}', [$controller, 'siteContext'])->whereNumber('site')->name('site-context');
+    Route::get('drafts/{draft}', [$controller, 'draft'])->whereNumber('draft')->name('drafts.show');
+    Route::put('drafts/{draft}', [$controller, 'saveDraft'])->whereNumber('draft')->name('drafts.save');
+    Route::get('submissions/{submission}', [$controller, 'submission'])->whereNumber('submission')->name('submissions.show');
+    Route::put('submissions/{submission}', [$controller, 'decide'])->whereNumber('submission')->name('submissions.decide');
+});

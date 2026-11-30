@@ -7,7 +7,7 @@
                 <label class="form-control"><span class="label">Dal</span><input v-model="form.from" type="date" class="input input-bordered" /></label>
                 <label class="form-control"><span class="label">Al</span><input v-model="form.to" type="date" class="input input-bordered" :min="form.from || undefined" /></label>
                 <label class="form-control"><span class="label">Stato</span><select v-model="form.read" class="select select-bordered"><option value="all">Tutte</option><option value="unread">Non lette</option><option value="read">Lette</option></select></label>
-                <label class="form-control"><span class="label">Tipologia</span><select v-model="form.type" class="select select-bordered"><option value="all">Tutte le notifiche</option><option value="journey-execution-update">Esecuzione viaggi</option></select></label>
+                <label class="form-control"><span class="label">Tipologia</span><select v-model="form.type" class="select select-bordered"><option value="all">Tutte le notifiche</option><option value="journey-execution-update">Esecuzione viaggi</option><option value="order-intake-update">Richieste da AI</option></select></label>
                 <div class="flex flex-wrap items-end gap-2"><AppAction type="submit" variant="success" class="btn-outline">Filtra</AppAction><AppAction variant="warning" class="btn-outline" :disabled="busy" @click="resetFilters">Azzera</AppAction></div>
             </fieldset>
             <p v-for="(message,field) in page.props.errors" :key="field" role="alert" class="mt-2 text-sm text-error">{{ message }}</p>
@@ -26,10 +26,10 @@ import Pagination from '@/Components/UI/Pagination.vue'
 import NotificationCard from './Components/NotificationCard.vue'
 const props=defineProps({notifications:Object,filters:{type:Object,default:()=>({})}})
 const page=usePage()
-const defaults=()=>({from:props.filters.from || '',to:props.filters.to || '',read:props.filters.read || 'all',type:props.filters.type || 'all'})
+const defaults=()=>({from:props.filters.from || '',to:props.filters.to || '',read:props.filters.read || 'unread',type:props.filters.type || 'all'})
 const form=reactive(defaults())
 watch(()=>props.filters,()=>Object.assign(form,defaults()))
 const busy=ref(false)
 const applyFilters=()=>{if(busy.value)return;busy.value=true;router.get(route('notification.index'),form,{preserveState:true,preserveScroll:true,onFinish:()=>{busy.value=false}})}
-const resetFilters=()=>{Object.assign(form,{from:'',to:'',read:'all',type:'all'});applyFilters()}
+const resetFilters=()=>{Object.assign(form,{from:'',to:'',read:'unread',type:'all'});applyFilters()}
 </script>

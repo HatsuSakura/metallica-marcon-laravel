@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Support\AgentApi\IntakeOpenApi;
 use App\Support\AgentApi\OpenApi;
 use Illuminate\Routing\Route as LaravelRoute;
 use Illuminate\Support\Facades\Route;
@@ -32,17 +33,23 @@ class OpenApiDocument
         // Show integration endpoints before the legacy UI APIs in documentation viewers.
         uksort($paths, fn ($a, $b) => (int) str_starts_with($b, '/api/v1/') <=> (int) str_starts_with($a, '/api/v1/') ?: strcmp($a, $b));
 
+        $agentSchemas = app(OpenApi::class)->schemas();
+        $intakeSchemas = app(IntakeOpenApi::class)->schemas($agentSchemas);
+        foreach (['AgentOrderCreate', 'AgentOrderPatch', 'AgentOrderItemPatch', 'AgentJourneyCreate', 'AgentJourneyPatch'] as $name) {
+            unset($agentSchemas[$name]);
+        }
+
         return [
             'openapi' => '3.1.0',
             'info' => [
                 'title' => 'Metallica Marcon API',
-                'version' => '1.3.0',
+                'version' => '2.0.0',
                 'description' => 'Catalogo DEV: /api/v1 usa Bearer token agente e permessi granulari. Gli endpoint precedenti usano sessione Laravel, verifica email e CSRF per le mutazioni. La pagina di documentazione resta riservata agli utenti abilitati.',
             ],
             'servers' => [
                 ['url' => url('/'), 'description' => app()->environment('production') ? 'Produzione' : ucfirst(app()->environment())],
             ],
-            'tags' => array_map(fn ($name) => ['name' => $name], ['API agenti: Ordini', 'API agenti: Materiali ordini', 'API agenti: Viaggi', 'API agenti: Codici CER', 'API agenti: Anagrafiche']),
+            'tags' => array_map(fn ($name) => ['name' => $name], ['API agenti: Richieste da AI', 'API agenti: Ordini', 'API agenti: Materiali ordini', 'API agenti: Viaggi', 'API agenti: Codici CER', 'API agenti: Anagrafiche']),
             'paths' => $paths,
             'components' => [
                 'securitySchemes' => [
@@ -54,7 +61,7 @@ class OpenApiDocument
                         'description' => 'Sessione Laravel autenticata. Le richieste POST, PUT, PATCH e DELETE richiedono inoltre il token CSRF same-origin.',
                     ],
                 ],
-                'schemas' => array_merge(app(OpenApi::class)->schemas(), [
+                'schemas' => array_merge($agentSchemas, $intakeSchemas, [
                     'ValidationErrors' => [
                         'type' => 'object',
                         'properties' => [

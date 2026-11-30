@@ -6,6 +6,7 @@ use App\Models\Journey;
 use App\Models\JourneyOrderExecution;
 use App\Models\User;
 use App\Notifications\JourneyExecutionUpdated;
+use App\Notifications\OrderIntakeUpdated;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
 
@@ -16,6 +17,9 @@ class ExecutionNotificationView
         $data = $notification->data;
         $result = ['id' => $notification->id, 'type' => $notification->type, 'created_at' => $notification->created_at,
             'read_at' => $notification->read_at, 'data' => $data, 'journey_url' => null, 'orders' => []];
+        if ($notification->type === OrderIntakeUpdated::TYPE) {
+            $result['intake_url'] = Gate::forUser($user)->allows('manageOrderIntake') ? route(($data['event'] ?? '') === 'draft_created' ? 'order-intake.drafts.show' : 'order-intake.submissions.show', $data['intake_id']) : null;
+        }
         if ($notification->type !== JourneyExecutionUpdated::TYPE) {
             return $result;
         }

@@ -10,6 +10,7 @@ import tarfile
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, default=root / '!RELEASE')
+parser.add_argument('--handoff', type=Path, default=root / 'docs/qa/2026-11-20-dev-release.md', help='Release-specific deployment handoff')
 args = parser.parse_args()
 def git(*arguments):
     return subprocess.check_output(['git', *arguments], cwd=root, text=True).strip()
@@ -33,6 +34,6 @@ manifest = {'source_commit': commit, 'source_branch': git('branch', '--show-curr
             'targets': {'qa': 'prepared-source-not-deployed', 'jarvis': 'prepared-source-not-deployed'},
             'session_lifetime_minutes': 720, 'runtime_data_included': False}
 (output / 'release.json').write_text(json.dumps(manifest, indent=2) + '\n')
-(output / 'HANDOFF.md').write_text((root / 'docs/qa/2026-11-20-dev-release.md').read_text())
+(output / 'HANDOFF.md').write_text(args.handoff.read_text())
 (output / 'SHA256SUMS').write_text(''.join(hashlib.sha256(path.read_bytes()).hexdigest() + '  ' + path.name + '\n' for path in [archive, output / 'release.json', output / 'HANDOFF.md']))
 print(json.dumps({'source_commit': commit, 'package': str(output), 'source_archive': str(archive), 'source_sha256': checksum}, indent=2))

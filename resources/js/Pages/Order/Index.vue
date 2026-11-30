@@ -38,7 +38,7 @@
             <div class="flex flex-row justify-between mb-2">
                 <div>
                     <div class="font-medium">
-                        Codice ordine: <span class="badge badge-outline">{{ order.legacy_code ?? 'N/D' }}</span>
+                        {{ order.legacy_code ? 'Codice ordine' : 'Ordine' }}: <span class="badge badge-outline">{{ order.legacy_code || `#${order.id}` }}</span>
                     </div>
                     <div class="font-medium text-lg break-words">
                         {{ order.customer?.company_name || 'Cliente non disponibile' }}

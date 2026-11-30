@@ -49,6 +49,7 @@
         <li>
           <Link @click="closeDrawer" :href="route('order.index')">Ordini</Link>
         </li>
+        <li v-if="currentUser && ['logistic','developer'].includes(currentUser.role)"><Link @click="closeDrawer" :href="route('order-intake.index')">Richieste da AI</Link></li>
         <li>
           <Link @click="closeDrawer" :href="route('journey.index')">Viaggi</Link>
         </li>

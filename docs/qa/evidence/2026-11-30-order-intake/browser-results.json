@@ -1,0 +1,319 @@
+{
+  "results": [
+    {
+      "page": "Index",
+      "width": 375,
+      "theme": "lighttheme",
+      "title": "Richieste da AI",
+      "overflow": false,
+      "errors": [],
+      "controls": 6,
+      "unlabelled": []
+    },
+    {
+      "page": "Index",
+      "width": 768,
+      "theme": "darktheme",
+      "title": "Richieste da AI",
+      "overflow": false,
+      "errors": [],
+      "controls": 6,
+      "unlabelled": []
+    },
+    {
+      "page": "Index",
+      "width": 1440,
+      "theme": "lighttheme",
+      "title": "Richieste da AI",
+      "overflow": false,
+      "errors": [],
+      "controls": 6,
+      "unlabelled": []
+    },
+    {
+      "page": "Draft",
+      "width": 375,
+      "theme": "lighttheme",
+      "title": "Bozza #1",
+      "overflow": false,
+      "errors": [],
+      "controls": 38,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    },
+    {
+      "page": "Draft",
+      "width": 768,
+      "theme": "darktheme",
+      "title": "Bozza #1",
+      "overflow": false,
+      "errors": [],
+      "controls": 38,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    },
+    {
+      "page": "Draft",
+      "width": 1440,
+      "theme": "lighttheme",
+      "title": "Bozza #1",
+      "overflow": false,
+      "errors": [],
+      "controls": 38,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    },
+    {
+      "page": "Submission",
+      "width": 375,
+      "theme": "lighttheme",
+      "title": "Integrazione #2",
+      "overflow": false,
+      "errors": [],
+      "controls": 5,
+      "unlabelled": []
+    },
+    {
+      "page": "Submission",
+      "width": 768,
+      "theme": "darktheme",
+      "title": "Integrazione #2",
+      "overflow": false,
+      "errors": [],
+      "controls": 5,
+      "unlabelled": []
+    },
+    {
+      "page": "Submission",
+      "width": 1440,
+      "theme": "lighttheme",
+      "title": "Integrazione #2",
+      "overflow": false,
+      "errors": [],
+      "controls": 5,
+      "unlabelled": []
+    },
+    {
+      "page": "Create",
+      "width": 375,
+      "theme": "lighttheme",
+      "title": "Nuovo ordine",
+      "overflow": false,
+      "errors": [],
+      "controls": 18,
+      "unlabelled": []
+    },
+    {
+      "page": "Create",
+      "width": 768,
+      "theme": "darktheme",
+      "title": "Nuovo ordine",
+      "overflow": false,
+      "errors": [],
+      "controls": 18,
+      "unlabelled": []
+    },
+    {
+      "page": "Create",
+      "width": 1440,
+      "theme": "lighttheme",
+      "title": "Nuovo ordine",
+      "overflow": false,
+      "errors": [],
+      "controls": 18,
+      "unlabelled": []
+    },
+    {
+      "page": "Edit",
+      "width": 375,
+      "theme": "lighttheme",
+      "title": "Modifica ordine #123",
+      "overflow": false,
+      "errors": [],
+      "controls": 34,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    },
+    {
+      "page": "Edit",
+      "width": 768,
+      "theme": "darktheme",
+      "title": "Modifica ordine #123",
+      "overflow": false,
+      "errors": [],
+      "controls": 34,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    },
+    {
+      "page": "Edit",
+      "width": 1440,
+      "theme": "lighttheme",
+      "title": "Modifica ordine #123",
+      "overflow": false,
+      "errors": [],
+      "controls": 34,
+      "unlabelled": [
+        "order-item-0-quantity",
+        "order-item-0-holder",
+        "order-item-0-weight",
+        "order-item-0-warehouse",
+        "order-item-0-description",
+        "order-item-0-hp",
+        "order-item-0-un"
+      ]
+    }
+  ],
+  "interaction": {
+    "before": {
+      "saveReview": true,
+      "confirm": true
+    },
+    "after": {
+      "warning": false,
+      "confirm": false,
+      "summary": "1 variazioni da applicare · 0 rifiutate · 1 ancora pendenti",
+      "errors": []
+    }
+  },
+  "draftInteraction": {
+    "saveInitially": true,
+    "saveAfterEdit": false,
+    "submitted": {
+      "version": 1,
+      "data": {
+        "customer_id": 1,
+        "site_id": null,
+        "items": [
+          {
+            "client_row_ref": "material-a",
+            "description": "Scarti confermati al telefono",
+            "holder_quantity": 3,
+            "cer_code_id": null,
+            "holder_id": null,
+            "weight_declared": null,
+            "is_bulk": false
+          }
+        ],
+        "holders": [],
+        "requested_at": "2026-11-25 11:42:00",
+        "is_urgent": false
+      },
+      "promote": true
+    },
+    "validation": {
+      "shown": true,
+      "value": "Scarti confermati al telefono",
+      "focusRole": "alert",
+      "errors": []
+    }
+  },
+  "draftChecks": {
+    "initial": {
+      "urgent": false,
+      "bulkRequired": false,
+      "bulkChecked": false,
+      "weightRequired": true,
+      "adrRequired": false,
+      "notesRequired": false,
+      "fixedRequired": false
+    },
+    "checklistInitial": {
+      "counter": "7 di 13 completati",
+      "optionalListed": false,
+      "urgentComplete": "true"
+    },
+    "checklistJump": {
+      "focus": "items.0.weight_declared",
+      "section": "true",
+      "otherSection": "false",
+      "highlight": true,
+      "animation": "none",
+      "top": 602.953125,
+      "height": 1000
+    },
+    "checklistCompletion": {
+      "counter": "8 di 13 completati",
+      "weightComplete": "true",
+      "weightError": false
+    },
+    "checklistDate": {
+      "focus": "requested_at",
+      "section": "true"
+    },
+    "checklistCustomer": {
+      "focus": "draft-customer",
+      "tag": "INPUT"
+    },
+    "checklistUrgency": {
+      "focus": "is_urgent",
+      "checked": false
+    },
+    "checklistMotion": {
+      "focus": "items.0.weight_declared",
+      "highlight": true,
+      "animation": "form-field-locator"
+    },
+    "checklistCleanup": {
+      "highlight": false,
+      "value": "0"
+    },
+    "afterAdd": {
+      "quantity": "",
+      "quantityRequired": true,
+      "warehouse": ""
+    },
+    "adr": {
+      "hpRequired": true,
+      "hpEnabled": true,
+      "unRequired": true,
+      "modeGroupRequired": true,
+      "individualFlagRequired": false
+    },
+    "checklistAdr": {
+      "focus": "items.0.is_adr_total",
+      "groupHighlight": true,
+      "checked": false
+    },
+    "adrAfterSelection": {
+      "checked": true,
+      "modeGroupRequired": false
+    }
+  },
+  "errors": []
+}

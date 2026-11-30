@@ -1,0 +1,295 @@
+{
+  "rules": {
+    "header": [
+      "customer_id",
+      "site_id",
+      "is_urgent",
+      "requested_at",
+      "expected_withdraw_at"
+    ],
+    "items": [
+      {
+        "fields": [
+          "cer_code_id",
+          "description",
+          "is_bulk",
+          "weight_declared",
+          "warehouse_id"
+        ]
+      },
+      {
+        "when": {
+          "field": "is_bulk",
+          "value": false
+        },
+        "fields": [
+          "holder_id",
+          "holder_quantity"
+        ]
+      },
+      {
+        "when": {
+          "all": [
+            {
+              "field": "holder_id",
+              "value": 1
+            },
+            {
+              "field": "is_bulk",
+              "value": false
+            }
+          ]
+        },
+        "fields": [
+          "custom_l_cm",
+          "custom_w_cm",
+          "custom_h_cm"
+        ]
+      },
+      {
+        "when": {
+          "field": "cer_code_id",
+          "in": [
+            1
+          ]
+        },
+        "fields": [
+          "adr_hp"
+        ]
+      },
+      {
+        "when": {
+          "field": "adr",
+          "value": true
+        },
+        "fields": [
+          "adr_un_code"
+        ],
+        "any": [
+          "is_adr_total",
+          "has_adr_total_exemption",
+          "has_adr_partial_exemption"
+        ],
+        "missing_key": "adr"
+      }
+    ],
+    "holders": [
+      {
+        "fields": [
+          "holder_id",
+          "filled_holders_count",
+          "empty_holders_count",
+          "total_holders_count"
+        ]
+      }
+    ],
+    "at_least_one": [
+      "items",
+      "holders"
+    ]
+  },
+  "cases": [
+    {
+      "name": "empty header has only mandatory omissions",
+      "data": {
+        "is_urgent": false,
+        "items": [],
+        "holders": []
+      },
+      "missing": [
+        "customer_id",
+        "site_id",
+        "requested_at",
+        "expected_withdraw_at",
+        "items"
+      ]
+    },
+    {
+      "name": "default non sfuso requires container while optional ADR stays unknown",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "description": "Scarti",
+            "holder_quantity": 3,
+            "is_bulk": false
+          }
+        ]
+      },
+      "missing": [
+        "items.0.cer_code_id",
+        "items.0.weight_declared",
+        "items.0.warehouse_id",
+        "items.0.holder_id"
+      ]
+    },
+    {
+      "name": "dangerous CER requires HP independently of ADR",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "cer_code_id": 1,
+            "description": "Scarti",
+            "is_bulk": false,
+            "holder_id": 2,
+            "holder_quantity": 3,
+            "weight_declared": 0,
+            "warehouse_id": 1,
+            "adr": null
+          }
+        ]
+      },
+      "missing": [
+        "items.0.adr_hp"
+      ]
+    },
+    {
+      "name": "zero weight and false flags are present values",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "cer_code_id": 1,
+            "description": "Scarti",
+            "is_bulk": false,
+            "holder_id": 2,
+            "holder_quantity": 3,
+            "weight_declared": 0,
+            "warehouse_id": 1,
+            "adr": false,
+            "adr_hp": "HP4"
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "ADR mode and UN are conditional",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "cer_code_id": 1,
+            "description": "Scarti",
+            "is_bulk": false,
+            "holder_id": 2,
+            "holder_quantity": 3,
+            "weight_declared": 0,
+            "warehouse_id": 1,
+            "adr": true,
+            "adr_hp": "HP4"
+          }
+        ]
+      },
+      "missing": [
+        "items.0.adr_un_code",
+        "items.0.adr"
+      ]
+    },
+    {
+      "name": "custom container needs dimensions",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "cer_code_id": 1,
+            "description": "Scarti",
+            "is_bulk": false,
+            "holder_id": 1,
+            "holder_quantity": 3,
+            "weight_declared": 0,
+            "warehouse_id": 1,
+            "adr": null,
+            "adr_hp": "HP4"
+          }
+        ]
+      },
+      "missing": [
+        "items.0.custom_l_cm",
+        "items.0.custom_w_cm",
+        "items.0.custom_h_cm"
+      ]
+    },
+    {
+      "name": "bulk does not need container or quantity",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "items": [
+          {
+            "cer_code_id": 1,
+            "description": "Scarti",
+            "is_bulk": true,
+            "holder_id": null,
+            "holder_quantity": null,
+            "weight_declared": 0,
+            "warehouse_id": 1,
+            "adr": null,
+            "adr_hp": "HP4"
+          }
+        ]
+      },
+      "missing": []
+    },
+    {
+      "name": "empty holder counts do not become zero",
+      "data": {
+        "customer_id": 1,
+        "site_id": 1,
+        "is_urgent": false,
+        "requested_at": "2026-11-30 10:00:00",
+        "expected_withdraw_at": "2026-12-01 10:00:00",
+        "notes": null,
+        "fixed_withdraw_at": null,
+        "holders": [
+          {
+            "holder_id": 2,
+            "filled_holders_count": 0,
+            "empty_holders_count": null,
+            "total_holders_count": null
+          }
+        ]
+      },
+      "missing": [
+        "holders.0.empty_holders_count",
+        "holders.0.total_holders_count"
+      ]
+    }
+  ]
+}

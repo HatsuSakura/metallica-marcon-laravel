@@ -11,16 +11,13 @@
 </template>
 <script setup>
 import {computed, nextTick, ref, watch, onMounted} from 'vue'
+import {findFormField} from '@/utils/formFieldNavigation'
 import {registrySnapshot} from '@/utils/registryFormState'
 const props = defineProps({form: {type: Object, required: true}, editing: Boolean, ignoredFields:{type:Array,default:()=>[]}})
 const emit = defineEmits(['submit'])
 const summary = ref(null)
 const element = ref(null)
-const fieldElement = field => {
-    const control = element.value?.elements.namedItem(field)
-        || [...(element.value?.querySelectorAll('[data-form-field]') || [])].find(node => node.dataset.formField === field)?.querySelector('input,select,textarea,button')
-    return control?.item ? control.item(0) : control
-}
+const fieldElement = field => {const target=findFormField(element.value,field);return target?.control || target?.anchor}
 const fieldHref = field => fieldElement(field)?.id ? `#${fieldElement(field).id}` : '#'
 const focusField = field => fieldElement(field)?.focus?.()
 const snapshot = () => registrySnapshot(Object.fromEntries(Object.entries(props.form.data()).filter(([key]) => !props.ignoredFields.includes(key))))

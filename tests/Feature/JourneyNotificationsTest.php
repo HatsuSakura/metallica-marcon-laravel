@@ -178,6 +178,8 @@ class JourneyNotificationsTest extends JourneyExecutionTestCase
         $this->put('/notification/'.$ids[0].'/seen')->assertRedirect();
         $this->getJson('/api/notifications/count')->assertJsonPath('unreadCount', 22);
         $this->getJson('/notification?read=read', ['X-Inertia' => 'true'])->assertJsonPath('props.notifications.total', 1);
+        $this->getJson('/notification', ['X-Inertia' => 'true'])->assertJsonPath('props.filters.read', 'unread')->assertJsonPath('props.notifications.total', 22);
+        $this->getJson('/notification?read=all', ['X-Inertia' => 'true'])->assertJsonPath('props.notifications.total', 23);
         $this->assertDatabaseCount('notifications', 24);
     }
 

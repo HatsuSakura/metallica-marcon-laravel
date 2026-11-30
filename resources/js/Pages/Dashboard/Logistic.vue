@@ -6,6 +6,9 @@
     <div class="space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
             <LogisticOrdersWidget :kpis="orderKpis" />
+            <section class="card border border-base-200 bg-base-100 shadow-sm">
+                <div class="card-body gap-3 p-4"><h2 class="text-lg font-semibold">Richieste da AI</h2><div class="flex flex-wrap gap-3"><Link :href="route('order-intake.index',{tab:'drafts'})" class="link">{{ intakeCounts.drafts }} bozze</Link><Link :href="route('order-intake.index',{tab:'submissions'})" class="link">{{ intakeCounts.submissions }} integrazioni da gestire</Link></div><AppAction :as="Link" :href="route('order-intake.index')" variant="function" class="self-start">Apri gestione</AppAction></div>
+            </section>
             <LogisticJourneyWidget :kpis="journeyKpis" />
             <LogisticOperationsWidget :kpis="operationsKpis" />
 
@@ -137,6 +140,7 @@
 </template>
 
 <script setup>
+import AppAction from '@/Components/UI/AppAction.vue';
 import DashboardHeader from '@/Components/UI/HeaderForDashboard.vue';
 import { Link } from '@inertiajs/vue3';
 import LogisticOrdersWidget from './Components/LogisticOrdersWidget.vue';
@@ -144,6 +148,7 @@ import LogisticJourneyWidget from './Components/LogisticJourneyWidget.vue';
 import LogisticOperationsWidget from './Components/LogisticOperationsWidget.vue';
 
 defineProps({
+    intakeCounts: {type:Object, default:()=>({drafts:0,submissions:0})},
     overdueFixedOrders: {
         type: Array,
         default: () => [],

@@ -79,6 +79,8 @@ class AppServiceProvider extends ServiceProvider
             ], true);
         });
 
+        Gate::define('manageOrderIntake', fn (User $user): bool => in_array($user->role, [UserRole::LOGISTIC, UserRole::DEVELOPER], true));
+
         Gate::define('manageAgents', fn (User $user): bool => $user->role === UserRole::DEVELOPER);
 
         Gate::define('viewApiDocs', function (User $user): bool {

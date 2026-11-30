@@ -37,3 +37,19 @@
     color: oklch(var(--bc));
     border-color: oklch(var(--bc) / .5);
 }
+
+/* A user-requested field locator: one bounded highlight, never an ambient animation. */
+.form-field-highlight {
+  border-radius: var(--rounded-btn, .5rem);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  scroll-margin-block: 6rem;
+  animation: form-field-locator 2.2s ease-in-out;
+}
+@keyframes form-field-locator {
+  0%, 100% { outline-color: transparent; box-shadow: 0 0 0 0 transparent; }
+  20%, 55% { outline-color: oklch(var(--er)); box-shadow: 0 0 1rem .3rem oklch(var(--er) / .25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-field-highlight { animation: none; outline-color: oklch(var(--er)); box-shadow: none; }
+}

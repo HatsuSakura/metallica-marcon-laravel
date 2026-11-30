@@ -12,7 +12,7 @@ class AgentController extends Controller
 {
     public function index()
     {
-        return inertia('Agent/Index', ['agents' => Agent::with(['tokens' => fn ($q) => $q->select('id', 'tokenable_id', 'tokenable_type', 'name', 'abilities', 'created_at', 'last_used_at', 'expires_at')->orderByDesc('id')])->orderBy('name')->get(), 'availableAbilities' => Abilities::ALL]);
+        return inertia('Agent/Index', ['agents' => Agent::with(['tokens' => fn ($q) => $q->select('id', 'tokenable_id', 'tokenable_type', 'name', 'abilities', 'created_at', 'last_used_at', 'expires_at')->orderByDesc('id')])->orderBy('name')->get()->map(fn ($agent) => array_replace($agent->toArray(), ['abilities' => array_values(array_intersect($agent->abilities ?? [], array_keys(Abilities::ALL)))])), 'availableAbilities' => Abilities::ALL]);
     }
 
     public function store(Request $request)

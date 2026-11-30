@@ -181,6 +181,7 @@ class DashboardController extends Controller
             'upcomingFixedOrders' => $upcomingFixedOrders,
             'fixedOrdersSnapshotAt' => $now->toIso8601String(),
             'orderKpis' => $orderKpis,
+            'intakeCounts' => app(\App\Services\OrderIntake\IntakeService::class)->counts(),
             'journeyKpis' => $journeyKpis,
             'operationsKpis' => $operationsKpis,
         ]);
