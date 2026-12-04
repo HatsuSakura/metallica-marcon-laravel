@@ -91,6 +91,14 @@ for svc in "${APP_SERVICES[@]}"; do
   echo "  $svc: $repo:pre-deploy"
 done
 
+log "Frontend build config: VITE_* from .env into .env.production"
+# Vite reads VITE_* at BUILD time, but .dockerignore keeps .env out of the
+# build context. Generate .env.production (ignored by git, allowed by
+# .dockerignore) from .env, so the frontend gets them and .env stays the
+# only source (it is the file that is backed up).
+(umask 077; grep '^VITE_' .env > .env.production || true)
+echo "  $(wc -l < .env.production) VITE_* variable(s)"
+
 log "Build images with fresh base layers (running containers untouched)"
 docker compose build --pull "${APP_SERVICES[@]}"
 

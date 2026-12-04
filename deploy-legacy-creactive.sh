@@ -37,6 +37,13 @@ git checkout -- docker-compose.yml 2>/dev/null || true
 git pull
 cp docker-compose.prod.yml docker-compose.yml
 
+echo "==> [1b] VITE_* da .env a .env.production (build del frontend)"
+# Vite reads VITE_* at BUILD time, but .dockerignore keeps .env out of the
+# build context. Generate .env.production (ignored by git, allowed by
+# .dockerignore) from .env, so the frontend gets them and .env stays the
+# only source (it is the file that is backed up).
+(umask 077; grep '^VITE_' .env > .env.production || true)
+
 echo "==> [2/7] Build immagini (app + worker + scheduler)"
 docker compose build --pull metallicamarcon metallicamarcon-worker metallicamarcon-scheduler
 
