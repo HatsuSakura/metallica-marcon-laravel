@@ -1,0 +1,44 @@
+# Continuous deploy of the test environment on matteo-vps.
+# QA and prod are never deployed from here: they take release tags, by hand
+# (scripts/deploy-qa.sh, scripts/deploy-prod.sh).
+#
+# The SSH key in MATTEO_VPS_DEPLOY_TEST_KEY belongs to the server user
+# deploy-ci, whose authorized_keys forces one command
+# (matteo-vps-infra: host/ci/deploy-metallicamarcon-test.sh): it can deploy a
+# branch to test and nothing else.
+name: Deploy test
+
+on:
+  push:
+    branches: [feature/order-intake]   # the branch under test; main later
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to deploy to test
+        required: true
+        default: feature/order-intake
+
+concurrency:
+  group: deploy-test
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Deploy to metallicamarcon-test
+        env:
+          SSH_KEY: ${{ secrets.MATTEO_VPS_DEPLOY_TEST_KEY }}
+          BRANCH: ${{ inputs.branch || github.ref_name }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_test && chmod 600 ~/.ssh/deploy_test
+          # matteo-vps host key, verified out of band (developer-platform:
+          # Bootstrap/config/ssh/matteo-vps-known-hosts).
+          echo '179.67.230.161 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGLuTUvbaaOFYxA5Mvkn/AiqTIurZIT123mxt8gSB2xg' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_test -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deploy-ci@179.67.230.161 "deploy-test $BRANCH"
