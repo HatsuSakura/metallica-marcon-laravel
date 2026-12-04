@@ -201,9 +201,10 @@ deploy() {
   # Vite reads VITE_* at BUILD time, but .dockerignore keeps .env out of the
   # build context. Generate .env.production (ignored by git, allowed by
   # .dockerignore) from .env, so the frontend gets them and .env stays the
-  # only source (it is the file that is backed up).
-  (umask 077; grep '^VITE_' .env > .env.production || true)
-  echo "  $(wc -l < .env.production) VITE_* variable(s)"
+  # only source (it is the file that is backed up). APP_NAME comes along
+  # because VITE_APP_NAME="${APP_NAME}" refers to it (not a secret).
+  (umask 077; grep -E '^(VITE_|APP_NAME=)' .env > .env.production || true)
+  echo "  $(grep -c "^VITE_" .env.production) VITE_* variable(s)"
 
   log "Build images with fresh base layers (running containers untouched)"
   docker compose build --pull "${APP_SERVICES[@]}"
