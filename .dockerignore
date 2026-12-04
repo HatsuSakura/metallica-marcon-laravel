@@ -19,3 +19,7 @@ bootstrap/cache
 *.log
 docs/evidence
 docs/recovery
+backups
+compose.yaml
+compose.dev.yaml
+docker-compose*.yml

@@ -1,0 +1,119 @@
+# ──────────────────────────────────────────────────────────────────
+# compose.yaml — Metallica Marcon deployable stack (ADR-0024 / STD-005)
+#
+# ONE file for every container-based environment (test, qa, prod).
+# Environments differ only through the host's untracked .env:
+#   DEPLOY_ENV      test | qa | prod  → project metallicamarcon-<env>,
+#                   proxy alias metallicamarcon-<env>-app
+#   *_MEM_LIMIT     low on test/qa, a ceiling on prod (ADR-0025)
+# Several environments can run on the same host side by side.
+#
+# Local development does NOT use this file: see compose.dev.yaml.
+# The current production on creactive-vps still uses the legacy
+# docker-compose.prod.yml + deploy-legacy-creactive.sh until cutover.
+# ──────────────────────────────────────────────────────────────────
+
+name: metallicamarcon-${DEPLOY_ENV:?set DEPLOY_ENV (test|qa|prod) in .env}
+
+# Container logs go to Docker (stderr) with rotation: `docker compose logs`.
+x-logging: &logging
+    driver: json-file
+    options:
+        max-size: 10m
+        max-file: '5'
+
+x-app: &app
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+        LOG_CHANNEL: stderr # overrides .env inside containers
+        TZ: Europe/Rome
+    logging: *logging
+    volumes:
+        - ./storage:/var/www/html/storage
+    depends_on:
+        db:
+            condition: service_healthy
+        valkey:
+            condition: service_healthy
+
+services:
+    app:
+        <<: *app
+        mem_limit: ${APP_MEM_LIMIT:-1g}
+        networks:
+            vps-net:
+                aliases:
+                    # upstream name used by the shared reverse proxy
+                    - metallicamarcon-${DEPLOY_ENV}-app
+            internal: {}
+        healthcheck:
+            test: ['CMD', 'curl', '-fsS', '-o', '/dev/null', 'http://127.0.0.1/up']
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 20s
+
+    worker:
+        <<: *app
+        command: php artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+        user: www-data # same owner as Apache's request workers
+        stop_grace_period: 60s
+        mem_limit: ${WORKER_MEM_LIMIT:-512m}
+        networks: [internal]
+
+    scheduler:
+        <<: *app
+        command: php artisan schedule:work
+        user: www-data
+        mem_limit: ${WORKER_MEM_LIMIT:-512m}
+        networks: [internal]
+
+    db:
+        image: mariadb:10.11.19@sha256:e5fe75b2b9de0eb9f6f9a4d9c97272fb3a7480e389ccd487a786bab2a12cc0d7
+        restart: unless-stopped
+        environment:
+            MARIADB_DATABASE: ${DB_DATABASE:?set in .env}
+            MARIADB_USER: ${DB_USERNAME:?set in .env}
+            MARIADB_PASSWORD: ${DB_PASSWORD:?set in .env}
+            MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+            TZ: Europe/Rome
+        volumes:
+            - db-data:/var/lib/mysql
+        logging: *logging
+        mem_limit: ${DB_MEM_LIMIT:-1g}
+        networks: [internal]
+        healthcheck:
+            test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+            interval: 10s
+            timeout: 5s
+            retries: 12
+            start_period: 30s
+
+    valkey:
+        image: valkey/valkey:8.1.4-alpine@sha256:e706d1213aaba6896c162bb6a3a9e1894e1a435f28f8f856d14fab2e10aa098b
+        restart: unless-stopped
+        command: >
+            valkey-server
+            --requirepass "${REDIS_PASSWORD:?set in .env}"
+            --maxmemory 256mb
+            --maxmemory-policy noeviction
+        environment:
+            REDIS_PASSWORD: ${REDIS_PASSWORD}
+        logging: *logging
+        mem_limit: 320m
+        networks: [internal]
+        healthcheck:
+            test: ['CMD-SHELL', 'valkey-cli -a "$$REDIS_PASSWORD" --no-auth-warning ping | grep -q PONG']
+            interval: 10s
+            timeout: 5s
+            retries: 6
+
+networks:
+    vps-net:
+        external: true # shared reverse-proxy network; must exist on the host
+    internal: {} # private: app/worker/scheduler <-> db/valkey
+
+volumes:
+    db-data: {}
