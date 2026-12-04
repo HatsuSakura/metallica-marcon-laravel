@@ -42,7 +42,7 @@ echo "==> [1b] VITE_* da .env a .env.production (build del frontend)"
 # build context. Generate .env.production (ignored by git, allowed by
 # .dockerignore) from .env, so the frontend gets them and .env stays the
 # only source (it is the file that is backed up).
-(umask 077; grep '^VITE_' .env > .env.production || true)
+(umask 077; grep -E '^(VITE_|APP_NAME=)' .env > .env.production || true)
 
 echo "==> [2/7] Build immagini (app + worker + scheduler)"
 docker compose build --pull metallicamarcon metallicamarcon-worker metallicamarcon-scheduler
