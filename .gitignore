@@ -68,3 +68,6 @@ docker-compose.yml
 
 # Generated Python tooling cache
 __pycache__/
+
+# database dumps written by deploy.sh (user data, never commit)
+/backups/
