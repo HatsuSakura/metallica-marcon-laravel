@@ -84,13 +84,17 @@ COPY --from=composer-builder /app/vendor ./vendor
 COPY --from=node-builder /app/public/build ./public/build
 COPY . .
 
-# Permissions (mkdir -p: git non traccia directory vuote)
+# Permissions (mkdir -p: git non traccia directory vuote).
+# public/storage -> storage/app/public is what `artisan storage:link` makes:
+# created here because public/ is root-owned and artisan runs as www-data,
+# and in the image it survives container recreation.
 RUN mkdir -p bootstrap/cache \
         storage/framework/sessions \
         storage/framework/views \
         storage/framework/cache/data \
         storage/logs \
     && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+    && chmod -R 775 storage bootstrap/cache \
+    && ln -sfn /var/www/html/storage/app/public public/storage
 
 EXPOSE 80
