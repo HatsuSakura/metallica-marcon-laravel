@@ -71,3 +71,6 @@ __pycache__/
 
 # database dumps written by deploy.sh (user data, never commit)
 /backups/
+
+# deploy state written by deploy.sh (current release, approvals, history)
+/.releases/

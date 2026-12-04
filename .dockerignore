@@ -23,3 +23,4 @@ backups
 compose.yaml
 compose.dev.yaml
 docker-compose*.yml
+.releases
