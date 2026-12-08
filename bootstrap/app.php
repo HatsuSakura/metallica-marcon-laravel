@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        // Outside the web group: no session, no cookie, no auth (monitoring).
+        then: fn () => \Illuminate\Support\Facades\Route::get('/version', \App\Http\Controllers\VersionController::class),
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');

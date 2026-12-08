@@ -207,7 +207,11 @@ deploy() {
   echo "  $(grep -c "^VITE_" .env.production) VITE_* variable(s)"
 
   log "Build images with fresh base layers (running containers untouched)"
-  docker compose build --pull "${APP_SERVICES[@]}"
+  # Baked into the image and served by GET /version (monitoring): it
+  # describes the code that actually runs, even after a manual rollback.
+  APP_RELEASE="$DEPLOY_REF" APP_COMMIT="$(git rev-parse --short=12 HEAD)" \
+    APP_BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    docker compose build --pull "${APP_SERVICES[@]}"
 
   if [[ -n "$(docker compose ps -q app || true)" ]]; then
     log "Maintenance mode on"

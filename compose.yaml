@@ -23,7 +23,12 @@ x-logging: &logging
         max-file: '5'
 
 x-app: &app
-    build: .
+    build:
+        context: .
+        args: # release identity for GET /version, exported by deploy.sh
+            APP_RELEASE: ${APP_RELEASE:-unknown}
+            APP_COMMIT: ${APP_COMMIT:-unknown}
+            APP_BUILT_AT: ${APP_BUILT_AT:-}
     restart: unless-stopped
     env_file: .env
     environment:

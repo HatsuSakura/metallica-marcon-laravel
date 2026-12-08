@@ -97,4 +97,13 @@ RUN mkdir -p bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
     && ln -sfn /var/www/html/storage/app/public public/storage
 
+# Release identity, passed by deploy.sh and served by GET /version. Last in
+# the file so a new release does not invalidate the cached layers above.
+ARG APP_RELEASE=unknown
+ARG APP_COMMIT=unknown
+ARG APP_BUILT_AT=
+ENV APP_RELEASE=${APP_RELEASE} \
+    APP_COMMIT=${APP_COMMIT} \
+    APP_BUILT_AT=${APP_BUILT_AT}
+
 EXPOSE 80

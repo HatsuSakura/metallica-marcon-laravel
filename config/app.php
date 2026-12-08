@@ -29,6 +29,14 @@ return [
     'env' => env('APP_ENV', 'production'),
 
     /*
+    | Release identity of the running image (Dockerfile ARGs set by deploy.sh),
+    | served by GET /version for monitoring. "unknown" outside deploy.sh builds.
+    */
+    'release' => env('APP_RELEASE', 'unknown'),
+    'commit' => env('APP_COMMIT', 'unknown'),
+    'built_at' => env('APP_BUILT_AT') ?: null,
+
+    /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
