@@ -8,7 +8,7 @@ workstation si lancia solo il comando, via SSH.
 
 | Ambiente | Cosa contiene | Come si aggiorna |
 |---|---|---|
-| test | un branch (oggi `feature/order-intake`) | automatico a ogni push (`.github/workflows/deploy-test.yml`), oppure `scripts/deploy-test.sh [<branch>]` |
+| test | un branch (oggi `feature/order-intake`) | `scripts/deploy-test.sh [<branch>]` dalla workstation; automatico a ogni push quando sarà attivo il webhook GitHub → n8n (Developer Platform `Roadmap/matteo-vps-ci-deploy.md`) |
 | qa | una release (tag `vX.Y.Z` annotato su `main`) | `scripts/deploy-qa.sh vX.Y.Z` |
 | prod | la stessa release, approvata in qa | `scripts/deploy-prod.sh vX.Y.Z` (chiede di riscrivere la versione) |
 
