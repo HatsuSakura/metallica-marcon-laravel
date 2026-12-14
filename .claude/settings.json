@@ -6,25 +6,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"C:/Users/Matteo/Documents/Progetti/jarvis/hooks/check-vue-runtime.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-vue-runtime.py\"",
+            "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"C:/Users/Matteo/Documents/Progetti/jarvis/hooks/remind-decisions.py\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python \"C:/Users/Matteo/Documents/Progetti/jarvis/hooks/suggest-youtrack.py\""
-          },
-          {
-            "type": "command",
-            "command": "python \"C:/Users/Matteo/Documents/Progetti/jarvis/hooks/session-bridge.py\""
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/pint-check.py\"",
+            "timeout": 30
           }
         ]
       }

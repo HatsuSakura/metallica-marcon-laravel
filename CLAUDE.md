@@ -1,3 +1,8 @@
+<!-- Shared agent rules live in AGENTS.md (Codex CLI's native entrypoint);
+     this import makes Claude Code load them too. The content below is still
+     Claude-only: merging it into AGENTS.md is a separate, pending decision. -->
+@AGENTS.md
+
 # Metallica Marcon — Logistics Platform
 
 Piattaforma verticale per la gestione logistica di ritiro rifiuti industriali (metalli e rifiuti tecnologici).
