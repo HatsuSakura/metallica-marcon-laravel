@@ -480,3 +480,12 @@ Warning lock QA riprodotto: valido per Composer2.10.3, hash non aggiornato per
 e validate2.11 passato. Fix pipeline/lock successivo al sorgente applicativo
 rilasciato74b7687; non confonderlo con un ulteriore deploy. Vedere runbook
 docs/qa/2026-11-20-jarvis-dev-release.md.
+
+
+## Checkpoint consolidato — 2026-12-11
+
+Salvato il [contesto di ripresa](checkpoints/2026-12-11-session-handoff.md): macchina a stati draft/submission, API e permessi, form/checklist/default, concorrenza, verifiche e residui. HEAD locale verificato `cf3fb808807f3e6f14c5aa9a4ec90b18969288fe`, branch feature/order-intake, pulito prima del salvataggio. Incluse le ultime operazioni del 9 dicembre: due utenze preesistenti allineate Jarvis → test VPS, senza duplicati e senza riportare dati personali o credenziali. Distinti stato Git, release storiche e runtime non ricontrollato oggi. Nessun nuovo commit/push/deploy o intervento tracker.
+
+### Branch di ripresa concordato
+
+Ripartire da `feature/order-intake`. Se servono hotfix, lavorare prima su un branch `fix` dedicato dalla base del rilascio interessato, senza includere sviluppi intake non destinati alla correzione; poi tornare a `feature/order-intake`.

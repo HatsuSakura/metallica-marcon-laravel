@@ -1,5 +1,8 @@
 # Stato sviluppi — Metallica Marcon / GLE
 
+**Checkpoint locale 2026-12-11:** [stato consolidato e ripresa](checkpoints/2026-12-11-session-handoff.md). HEAD `cf3fb80` su `feature/order-intake`; release Jarvis e test VPS distinti dalla QA storica. Le note sottostanti sono fotografie datate, superate dove indicato dal checkpoint.
+
+
 **Locale — aggiornamento bozze:** form condiviso con ordini, checklist mandatory con navigazione e highlight, default Urgenza/Sfuso No e Data richiesta dalla ricezione prima fonte. 167 test backend, 25 file frontend e build passati; nessun deploy.
 
 **Locale 2026-11-30:** branch `feature/order-intake`, bozze/submission e UI Logistica, API Agent 2.0 con rimozione scritture operative; notifiche default Non lette. [Verifiche e limiti](qa/2026-11-30-order-intake.md). 163 test backend, 22 file frontend e build passati; non rilasciato QA/Jarvis.

@@ -1,5 +1,8 @@
 # Documentazione Metallica Marcon
 
+- [Checkpoint di ripresa — 2026-12-11](checkpoints/2026-12-11-session-handoff.md): architettura intake, UI/API, stato Git, ambienti e ultime operazioni; punto di ingresso corrente.
+
+
 - [Handoff rilascio Jarvis intake](qa/2026-11-30-jarvis-order-intake-release.md) — commit feature, backup e verifiche runtime.
 
 - [Richieste da AI: API, bozze e integrazioni](api/order-intake.md) — contratto 2.0 e [verifiche locali](qa/2026-11-30-order-intake.md).
